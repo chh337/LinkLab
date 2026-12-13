@@ -1,0 +1,27 @@
+class=LinkLabRuleEngine
+test=normal_summer_night
+result=Success
+test=normal_two_conditions
+result=Success
+test=boundary_temperature
+result=Success
+test=boundary_light
+result=Success
+test=any_mode
+result=Success
+test=validate_bad_rule
+result=Success
+test=persistence_round_trip
+result=Success
+test=persistence_bad_json
+result=Success
+test=clamp_action_value
+result=Success
+class=LinkLabUiContract
+test=scenario_snapshot_isolated
+result=Success
+test=scenario_save_round_trip
+result=Success
+test=device_status_text
+result=Success
+Tests run: 12, Failure: 0, Error: 0, Pass: 12, Ignore: 0

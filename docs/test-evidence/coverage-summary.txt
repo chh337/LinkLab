@@ -1,0 +1,19 @@
+LinkLab Hypium 本地单元测试覆盖率摘要
+来源：entry/.test/default/outputs/test/reports/coverageReport.json
+生成时间：2026-12-13 22:57:50
+
+行覆盖率      : 515 / 637 = 80.8%
+函数覆盖率    : 59 / 78  = 75.6%
+分支覆盖率    : 122 / 194 = 62.9%
+
+测试结果：Tests run: 12, Failure: 0, Error: 0, Pass: 12, Ignore: 0
+测试类：
+  - LinkLabRuleEngine（9 条，陈浩浩）
+  - LinkLabUiContract（3 条，肖志成）
+
+覆盖重点：RuleEngine、RuleValidator、StateCodec、Models、Defaults、Scenario 快照契约
+
+说明：
+1. 覆盖率来自 DevEco Studio 的本地单元测试任务（hvigor test）。
+2. UI 页面（Index.ets）不在 Hypium 逻辑测试范围内，其交互通过 DevEco Previewer 实际运行与录屏验证。
+3. 另有 12 条 Node 逻辑测试，对同一份 Models/Defaults/RuleEngine/StateCodec 源码做补充验证，结果 12/12 通过。
