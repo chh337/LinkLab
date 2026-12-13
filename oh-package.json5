@@ -1,0 +1,9 @@
+{
+  "modelVersion": "5.0.0",
+  "description": "LinkLab - smart dorm automation rule studio",
+  "dependencies": {
+  },
+  "devDependencies": {
+    "@ohos/hypium": "file:libs/hypium-1.0.21.har"
+  }
+}

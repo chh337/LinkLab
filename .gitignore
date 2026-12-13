@@ -1,0 +1,22 @@
+# HarmonyOS / DevEco
+/.hvigor/
+**/build/
+**/.preview/
+**/.test/
+/oh_modules/
+**/oh_modules/
+/local.properties
+/.idea/
+*.hap
+*.hsp
+*.app
+
+# Test and generated sources
+/tests/build/
+/tools/demo_frames/
+/tools/__pycache__/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
