@@ -1,63 +1,77 @@
 [
   {
-    "hash": "aae51bb",
-    "full": "aae51bbca010d0c0bf87d58f4a6fc68dd76bf8e7",
+    "hash": "594d894",
+    "full": "594d8942cdf1d558c5cda2f71eaddda918997587",
+    "date": "2026-12-13",
+    "author": "陈浩浩",
+    "message": "chore: add report builder and commit email rewrite helper"
+  },
+  {
+    "hash": "536840f",
+    "full": "536840f8814eed7dcc0e34299834fd08c4f34cb3",
+    "date": "2026-12-13",
+    "author": "陈浩浩",
+    "message": "docs: record commit history used by individual reports"
+  },
+  {
+    "hash": "a3faddf",
+    "full": "a3faddf3d6d3fdd8f7c474e9d7fd5d41a328a22f",
     "date": "2026-12-13",
     "author": "陈浩浩",
     "message": "docs: add requirements, architecture figures, test evidence and report assets"
   },
   {
-    "hash": "0ba63c8",
-    "full": "0ba63c85110b96066dd61c2b27c227e4a1d54a61",
+    "hash": "5970e1b",
+    "full": "5970e1b6b0172a44d1db8224f2e3229937f98101",
     "date": "2026-12-13",
     "author": "肖志成",
     "message": "docs(demo): add real preview screenshots and continuous demo recording"
   },
   {
-    "hash": "198c58b",
-    "full": "198c58b52cf571b38c073a1750de65885f796765",
+    "hash": "e5c852d",
+    "full": "e5c852dd154c45f7dee3e4aea7a5d443d72b379d",
     "date": "2026-12-13",
     "author": "陈浩浩",
     "message": "test(core): add Hypium and Node rule engine test suites"
   },
   {
-    "hash": "f85bafe",
-    "full": "f85bafefd751d5d159e71573ceb03fd50a4713a4",
+    "hash": "7a613d1",
+    "full": "7a613d1e90c26283bfcd0581596b0ac1a279a7b0",
     "date": "2026-12-13",
     "author": "肖志成",
     "message": "test(ui): cover scenario snapshot isolation and device status text"
   },
   {
-    "hash": "69656d7",
-    "full": "69656d7e77ad1f093001585d5f7bf50625f1a9f0",
+    "hash": "53b35c3",
+    "full": "53b35c3f0e1eee49c741a33013b3ee6be360536a",
     "date": "2026-12-13",
     "author": "肖志成",
     "message": "feat(ui): build dashboard, rules, scenarios, logs and rule editor"
   },
   {
-    "hash": "b849d06",
-    "full": "b849d068c2fbf9a79eee28555ea4576e44edeb4d",
+    "hash": "7460316",
+    "full": "74603166431b3a97869f206bfcb9d3b94c358763",
     "date": "2026-12-13",
     "author": "陈浩浩",
     "message": "feat(persistence): add state codec, migration and Preferences storage"
   },
   {
-    "hash": "c25e283",
-    "full": "c25e283032f22a984a48a2448dd17288ef2a0872",
+    "hash": "6a43531",
+    "full": "6a43531f2af25a8c2f0d4e24ad45e0dd4cbf62b8",
     "date": "2026-12-13",
     "author": "陈浩浩",
     "message": "feat(engine): implement rule evaluation and priority conflict resolution"
   },
   {
-    "hash": "fa6a202",
-    "full": "fa6a202fee53aca9b3170e1ba04cdc26b1791d31",
+    "hash": "cb8ed4d",
+    "full": "cb8ed4d5488080ebfc45b095474e32f6e2bd0f11",
     "date": "2026-12-13",
     "author": "陈浩浩",
     "message": "feat(model): add LinkLab domain models and default scenarios"
   },
   {
-    "hash": "a016071",
-    "full": "a016071ae9912a3f8be7a9985d913b37db85ca3e",
+    "hash": "cb237af",
+    "full": "cb237af12cafb59888ae127e421b1adc9635a815",
     "date": "2026-12-13",
     "author": "陈浩浩",
     "message": "chore: scaffold HarmonyOS Stage project and app resources"
