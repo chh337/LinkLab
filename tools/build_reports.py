@@ -340,7 +340,6 @@ def common_arch(doc, member):
 
     h2(doc, '2.4  本人负责范围')
     para(doc, member['scope'])
-    figure(doc, os.path.join(FIG, 'rule_engine_flow.png'), 15.6, '图 2-2  规则引擎执行流程与冲突裁决')
     doc.add_page_break()
 
 
@@ -418,6 +417,7 @@ export class PreferencesStore {
               'ALL 要求全部成立，ANY 只要求一个成立；命中规则的动作展开为 Proposal，按 deviceId + property 分组；'
               '同组出现不同目标值时判定冲突，组内第一条（已按优先级排序）胜出；最后在设备副本上按提案顺序执行动作，'
               'clamp 到属性范围并生成日志。整个过程中入参不被修改，UI 用返回值替换设备数组。')
+    figure(doc, os.path.join(FIG, 'rule_engine_flow.png'), 15.4, '图 3-1  规则引擎执行流程与冲突裁决')
 
     h2(doc, '3.5  冲突裁决')
     para(doc, '冲突裁决的关键不是“谁最后执行”，而是“谁有更高的控制权”。本实现把冲突定义为：同一设备同一属性被两条及以上规则控制，'
@@ -725,6 +725,7 @@ def report_b():
               '“为什么主灯是 70% 而不是 20%”。')
 
     h2(doc, '3.6  与业务/数据层的交互')
+    figure(doc, os.path.join(FIG, 'rule_engine_flow.png'), 15.2, '图 3-1  规则引擎执行流程与冲突裁决')
     table(doc, ['界面动作', '调用', '界面反馈'], [
         ('运行演练', 'runRules(...)', '替换 devices、插入 logs[0]、显示命中/冲突 Toast、更新保存状态'),
         ('保存规则', 'validateRule(...)', '错误列表或保存成功 Toast'),
