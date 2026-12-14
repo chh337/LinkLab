@@ -102,6 +102,7 @@ def add_figure_before(anchor, path, width_cm):
     p.paragraph_format.space_after = Pt(2)
     p.add_run().add_picture(path, width=Cm(width_cm))
     U.keep_with_next(p)
+    anchor.paragraph_format.keep_with_next = False
 
 
 def find_caption(doc, prefix):

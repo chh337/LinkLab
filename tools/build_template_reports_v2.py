@@ -213,8 +213,8 @@ def report_a():
 
     base.add_figure_before(base.find_caption(doc, '图2.1'), os.path.join(base.ASSETS, 'architecture_simple.png'), 13.0)
     base.add_figure_before(base.find_caption(doc, '图3.1'), os.path.join(base.ASSETS, 'flow_simple.png'), 13.0)
-    base.add_figure_before(base.find_caption(doc, '图6.1'), os.path.join(base.ASSETS, 'app_conflict_detail.png'), 9.6)
-    base.add_figure_before(base.find_caption(doc, '图6.2'), os.path.join(base.ASSETS, 'app_dashboard.png'), 6.4)
+    base.add_figure_before(base.find_caption(doc, '图6.1'), os.path.join(base.ASSETS, 'app_conflict_focus.png'), 8.6)
+    base.add_figure_before(base.find_caption(doc, '图6.2'), os.path.join(base.ASSETS, 'app_recovery_focus.png'), 6.0)
 
     rule_src = base.read(os.path.join(base.ROOT, 'entry', 'src', 'main', 'ets', 'logic', 'RuleEngine.ets'))
     code_after(prompts[7], base.extract(rule_src, 'export function ruleMatches', 'export function sortRules') + '\n\n' +
