@@ -121,6 +121,52 @@ def code_after(anchor, text):
     base.add_code_after(anchor, text)
 
 
+def find_heading(doc, text):
+    for p in doc.paragraphs:
+        if p.style.name == 'Heading 2' and p.text.strip() == text:
+            return p
+    raise ValueError('heading not found: ' + text)
+
+
+def caption_para_before(anchor, text):
+    cap = anchor.insert_paragraph_before()
+    cap.style = '图表标题五号'
+    cap.alignment = 1
+    run = cap.add_run(text)
+    base.set_run(run, size=10.5)
+    return cap
+
+
+def figure_block_before(anchor, path, width, caption):
+    cap = caption_para_before(anchor, caption)
+    base.add_figure_before(cap, path, width)
+
+
+def caption_para_end(doc, text):
+    cap = doc.add_paragraph(style='图表标题五号')
+    cap.alignment = 1
+    run = cap.add_run(text)
+    base.set_run(run, size=10.5)
+    return cap
+
+
+def figure_block_end(doc, path, width, caption):
+    cap = caption_para_end(doc, caption)
+    base.add_figure_before(cap, path, width)
+
+
+def body_before(anchor, text):
+    p = anchor.insert_paragraph_before()
+    base.body(p, text)
+    return p
+
+
+def body_end(doc, text):
+    p = doc.add_paragraph()
+    base.body(p, text)
+    return p
+
+
 def report(member, texts):
     doc = base.base_report(member)
     prompts = [p for p in doc.paragraphs if p.style.name == '填写提示蓝色']
@@ -244,6 +290,23 @@ def report_a():
                            '预览器重启顶部显示“已恢复上次进度”，环境 31/76/60、主灯 70%、空调 24°C 与上次日志都在。')
     code_after(cur, '// 旧快照迁移：有 env 就使用实际环境，没有才按活动场景补齐\n'
                     'const env = parsed.env === undefined ? fallbackEnv : decodeEnv(parsed.env);')
+
+    h62 = find_heading(doc, '数据恢复与集成')
+    body_before(h62, '规则页和编辑器是运行结果的另一半：规则页显示 P7 的“冲突”标记，编辑器把条件、动作和优先级放在同一张表单里。'
+                     '图6.1(b) 用两张实际页面截图对照规则列表与新建规则表单，可以看出冲突标记不是单独画出来的图标，'
+                     '而是由 lastLog.conflicts 驱动的状态。')
+    figure_block_before(h62, os.path.join(base.ASSETS, 'app_rule_editor_pair.png'), 11.0, '图6.1(b) 规则与编辑器状态')
+
+    h63 = find_heading(doc, '个人总结')
+    body_before(h63, '重启后不只看仪表数值，还要看执行证据是否还在。下面的日志页仍保留 4 条动作、冲突双方和 note，'
+                     '说明 logs 与 devices/env 一起被快照恢复；如果只恢复设备而不恢复日志，用户就无法解释这次设备变化。')
+    figure_block_before(h63, os.path.join(base.ASSETS, 'app_logs_focus.png'), 7.0, '图6.2(b) 重启后日志仍可查看')
+
+    body_end(doc, '把上述方向整理为近期、中期、长期的路线图，作为后续学习的检查表，如下图所示。')
+    figure_block_end(doc, os.path.join(base.ASSETS, 'roadmap_engine.png'), 13.0, '图6.3 后续学习路线：引擎与数据')
+    body_end(doc, '下一阶段先选一个方向落地：近期用 RDB 把 log 拆成可查询表，保留现有 rules/devices 的 JSON 快照；'
+                  '中期把冲突策略从“优先级高者胜”扩展为可配置；再往后才考虑多设备与边缘协同。'
+                  '每一步都用 Hypium 的往返测试和 Previewer 的恢复测试验收。')
 
     out = os.path.join(base.OUT_DIR, '鸿蒙高级应用开发工程师认证-20230313101-陈浩浩-期末大作业报告.docx')
     doc.save(out)
@@ -374,6 +437,21 @@ def report_b():
                     'ForEach(this.devices, (device) => {\n'
                     '  DeviceCard(device)\n'
                     '}, (device) => deviceCardKey(device))')
+
+    h62 = find_heading(doc, '数据恢复与集成')
+    body_before(h62, '场景页与编辑器是界面状态的两个极端：场景页负责把一组快照整体载入，编辑器负责把一条规则拆成条件、动作和优先级。'
+                     '图6.1(b) 把两者放在一起，用来说明“读取快照”和“编辑规则”都走克隆—替换，而不是直接修改嵌套对象。')
+    figure_block_before(h62, os.path.join(base.ASSETS, 'app_scenario_editor_pair.png'), 11.0, '图6.1(b) 场景与编辑器')
+
+    h63 = find_heading(doc, '个人总结')
+    body_before(h63, '自动化用例只覆盖数据契约，页面行为还要靠手工验收和测试记录补证。图6.2(b) 把 3 条 Hypium 用例、'
+                     '手工验收项和证据文件路径汇总成一张测试证据卡，便于和正文的测试表对照。')
+    figure_block_before(h63, os.path.join(base.ASSETS, 'test_evidence_b.png'), 13.0, '图6.2(b) 界面契约测试与验收证据')
+
+    body_end(doc, '把后续学习方向整理成 ArkUI 与交互的路线图，作为下一阶段的检查表，如下图所示。')
+    figure_block_end(doc, os.path.join(base.ASSETS, 'roadmap_ui.png'), 13.0, '图6.3 后续学习路线：ArkUI 与交互')
+    body_end(doc, '下一阶段先做 @ObservedV2 的设备卡与日志模型迁移，再补平板断点和 LazyForEach；'
+                  '最后用真机做性能与无障碍检查。每次改动继续保留 3 条契约测试，并补一张手工验收截图。')
 
     out = os.path.join(base.OUT_DIR, '鸿蒙高级应用开发工程师认证-20230313119-肖志成-期末大作业报告.docx')
     doc.save(out)
