@@ -160,7 +160,7 @@ Node 覆盖：在引擎用例基础上增加同级冲突裁决、越界阈值、
 | ![日志](docs/screenshots/app_logs.png) | ![编辑器](docs/screenshots/app_editor.png) |
 
 持续操作录屏：[docs/media/demo_realtime.gif](docs/media/demo_realtime.gif)（480×982，108 帧，约 19 秒，含进度条）。  
-完整演示视频（4 分 30 秒，无语音旁白，模拟器实拍，含强制停止重开验证）：[docs/media/LinkLab-demo-4m30s.mp4](docs/media/LinkLab-demo-4m30s.mp4)。  
+真实录屏（3 分 40 秒，模拟器连续录制，无片头包装、无字幕叠层、无背景音乐；含三次场景演练、规则编辑校验、强制停止重开与数据恢复）：[docs/media/LinkLab-demo-3m40s.mp4](docs/media/LinkLab-demo-3m40s.mp4)。  
 完整执行链近景：[docs/screenshots/app_conflict_detail.png](docs/screenshots/app_conflict_detail.png)。
 
 ## 8. 成员分工
