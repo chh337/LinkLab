@@ -291,7 +291,7 @@ struct Index {
     this.lastLog = result.log;
     this.hasLastLog = true;
     const nextLogs: RunLog[] = [result.log];
-    for (let i = 0; i < this.logs.length && nextLogs.length < 30; i++) {
+    for (let i = 0; i < this.logs.length && nextLogs.length < 50; i++) {
       nextLogs.push(this.logs[i]);
     }
     this.logs = nextLogs;

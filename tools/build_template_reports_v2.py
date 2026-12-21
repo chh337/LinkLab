@@ -66,7 +66,7 @@ def fill_interfaces(doc, member):
             ('applyScenario', 'scenario: Scenario', 'void', 'cloneDevices 后替换 env/devices/activeScenarioId；不修改原场景'),
             ('runSimulation', '当前 rules/devices/env', 'void（应用 RunResult 到页面状态）', '无规则/无命中仍生成日志；结果 devices 整体替换'),
             ('saveRule', '当前 editingRule', 'void', 'validateRule 有错时不关闭编辑器，errors 显示在底部'),
-            ('persist', '当前页面状态', 'void', 'Preferences 不可用时 Toast 提示，内存状态继续有效'),
+            ('persist', '当前页面状态', 'void', 'Preferences 不可用时顶部保存状态显示“保存失败”，内存状态继续有效'),
             ('deviceCardKey / ruleCardKey', 'DeviceState / AutomationRule', 'string', '影响显示的字段变化时 key 必变化，保证 ForEach 重建'),
         ]
     base.fill_table(table, rows, size=8.2)
@@ -197,8 +197,8 @@ def report_a():
         '滑杆取值 → RuleEngine.runRules → 生成 working 设备副本 → 写入 RunLog → 页面替换状态 → StateCodec.encode → Preferences.put。',
 
         '模块表中，领域模型和 RuleEngine 是本人维护的“计算内核”，Defaults/Scenario 提供可复现的初始数据，'
-        'StateCodec/PreferencesStore 是存储边界；页面只通过 runRules、validateRule、StateCodec 三个入口调用。以夏夜场景为例，'
-        '页面传入默认 5 条规则和 4 台设备，引擎内部把 P9/P7/P3 展开为 6 个动作提案；P7 与 P3 对主灯亮度的目标值分别是 70 和 20，'
+        'StateCodec/PreferencesStore 是存储边界；页面通过 runRules、validateRule、sortRules 与 PreferencesStore 调用业务/数据层，StateCodec 的编解码由 PreferencesStore 内部调用，页面只用 seedState 做默认数据兜底。以夏夜场景为例，'
+        '页面传入默认 5 条规则和 4 台设备，引擎内部把 P9/P7/P3 展开为 5 个动作提案；P7 与 P3 对主灯亮度的目标值分别是 70 和 20，'
         '按 deviceId::property 分组后形成 1 条 ConflictRecord；最终 4 个动作写进日志，页面只负责把 devices 和 logs[0] 替换为新值。'
         '这个衔接的重点是：冲突不会通过抛异常中断执行，而是以数据形式返回，页面可以选择显示、记录或忽略。',
 
@@ -292,7 +292,7 @@ def report_a():
                     'const env = parsed.env === undefined ? fallbackEnv : decodeEnv(parsed.env);')
 
     h62 = find_heading(doc, '数据恢复与集成')
-    body_before(h62, '规则页和编辑器是运行结果的另一半：规则页显示 P7 的“冲突”标记，编辑器把条件、动作和优先级放在同一张表单里。'
+    body_before(h62, '规则页和编辑器是运行结果的另一半：规则页显示 P7 与 P3 的“冲突”标记，编辑器把条件、动作和优先级放在同一张表单里。'
                      '图6.1(b) 用两张实际页面截图对照规则列表与新建规则表单，可以看出冲突标记不是单独画出来的图标，'
                      '而是由 lastLog.conflicts 驱动的状态。')
     figure_block_before(h62, os.path.join(base.ASSETS, 'app_rule_editor_pair.png'), 11.0, '图6.1(b) 规则与编辑器状态')
@@ -351,7 +351,7 @@ def report_b():
 
         '页面使用的接口比业务接口更“窄”：applyScenario 只接收 Scenario，runSimulation 不接收规则数组，persist 不接受局部字段，'
         'saveRule 只处理编辑器当前草稿。输入不合法时的表现也不同：规则编辑器把 validateRule 的 errors 逐条显示在底部，不关闭弹层；'
-        'runSimulation 在规则为空时仍会生成空日志；persist 失败时用 Toast 提示，页面继续用内存状态；decode 失败时 loadState 回退 seedState，'
+        'runSimulation 在规则为空时仍会生成一条无命中日志；persist 失败时顶部保存状态显示“保存失败”，页面继续用内存状态；decode 失败时 loadState 回退 seedState，'
         '并在顶部显示“已创建默认数据”。',
 
         '这段代码的重点不是样式，而是两个 key 函数和三块卡片的边界。deviceCardKey 把 id、power、brightness、targetTemp、openPercent、level 拼起来，'
@@ -378,7 +378,7 @@ def report_b():
         '于是卡片停在旧的“已关闭”。这不是数据错，是复用策略错。',
 
         '运行效果用总览、规则、日志三联图呈现。用户操作顺序是：场景页载入“夏夜闷热”→总览看到三环 31/76/60 和 4 张设备卡→点击运行→'
-        '设备卡显示主灯 70%、空调 24°C→日志页看到 4 条动作和 1 条冲突→规则页看到 P7 的“冲突”标记→打开编辑器。页面响应包括 Toast、'
+        '设备卡显示主灯 70%、空调 24°C→日志页看到 4 条动作和 1 条冲突→规则页看到 P7 与 P3 的“冲突”标记→打开编辑器。页面响应包括 Toast、'
         '冲突徽标、日志动作序号、设备在线/待机文案和保存反馈；这些反馈不是装饰，它们把“引擎算完了”翻译成用户能判断的结果。',
 
         '数据恢复在界面上表现为一次“重启前后对照”。载入夏夜后，场景卡有“当前”标记，总览是 31/76/60，运行后主灯 70%、空调 24°C；'
@@ -410,7 +410,7 @@ def report_b():
                            '正常输入选夏夜/盛夏，边界输入选光照 80 与 79、设备开关的组合，异常输入选编辑器空名称、优先级 0、损坏 JSON。')
     cur = para_after(cur, '手工验收步骤', bold=True, indent=False)
     cur = para_after(cur, '第一步，在场景页载入“夏夜闷热”，核对总览为 31/76/60；第二步，点击运行，核对主灯 70%、空调 24°C 和顶部“3 条命中/1 处冲突”；'
-                           '第三步，切到日志页，核对 4 条动作的序号、前后值和冲突原因；第四步，切到规则页，核对 P7 的冲突徽标；'
+                           '第三步，切到日志页，核对 4 条动作的序号、前后值和冲突原因；第四步，切到规则页，核对 P7 与 P3 的冲突徽标；'
                            '第五步，把光照改到 80 再运行，确认 P3 不命中、冲突标记消失，改到 79 后标记重新出现；第六步，打开编辑器清空名称并保存，'
                            '确认弹层不关闭且底部出现错误；第七步，退出 Previewer 再打开，确认“已恢复上次进度”。')
     cur = para_after(cur, '每一步都同时记录“操作—页面响应—数据变化”。例如点击运行时，页面响应是 Toast 和设备卡刷新，数据变化是 devices 被新数组替换、'
