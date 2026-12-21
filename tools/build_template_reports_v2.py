@@ -194,7 +194,8 @@ def report_a():
         '从计算角度看，系统可以拆成“输入对象—规则计算—快照—证据”四段。页面只把 Environment、设备数组和规则数组交给业务层；'
         'RuleEngine 在内部完成排序、求值、动作提案和冲突裁决，返回 RunResult；StateCodec 负责把 PersistedState 转成 JSON，'
         'PreferencesStore 只做字符串读写。这样做的目的，是让同一组输入不依赖 UI 也能重复得到同一组输出。一次运行演练的调用链是：'
-        '滑杆取值 → RuleEngine.runRules → 生成 working 设备副本 → 写入 RunLog → 页面替换状态 → StateCodec.encode → Preferences.put。',
+        '滑杆取值 → RuleEngine.runRules → 生成 working 设备副本 → 写入 RunLog → 页面替换状态 → StateCodec.encode → Preferences.put。'
+        '图中绿色是本人负责的规则引擎、冲突裁决、持久化和测试，蓝色是肖志成负责的界面与演示。',
 
         '模块表中，领域模型和 RuleEngine 是本人维护的“计算内核”，Defaults/Scenario 提供可复现的初始数据，'
         'StateCodec/PreferencesStore 是存储边界；页面通过 runRules、validateRule、sortRules 与 PreferencesStore 调用业务/数据层，StateCodec 的编解码由 PreferencesStore 内部调用，页面只用 seedState 做默认数据兜底。以夏夜场景为例，'
@@ -221,7 +222,8 @@ def report_a():
 
         '选 ruleMatches 和 resolveConflicts，而不是只贴整段 runRules。前者是“规则是否命中”的最小判定单元，后者是“冲突为什么产生”的核心。'
         '关键点有三：空条件必须返回 false，否则会被误判为 ALL 命中；resolveConflicts 只有在目标值不同时才记录冲突，同值重复控制不制造噪声；'
-        '胜出者不必重新比较，因为 proposals 已按排序后的规则展开，组内第一条就是最高优先级，若优先级相同则按 id 升序。',
+        '胜出者不必重新比较，因为 proposals 已按排序后的规则展开，组内第一条就是最高优先级，若优先级相同则按 id 升序。'
+        '对应 Git 记录：`6a43531 feat(engine): implement rule evaluation and priority conflict resolution`；持久化实现对应 `7460316 feat(persistence): add state codec, migration and Preferences storage`。',
 
         'ArkTS 的类型系统在这里不是装饰：Condition.metric、CompareOp、DeviceProperty 都是枚举，动作值写错属性会在编译期暴露；'
         'Map<string, Proposal[]> 把分组逻辑从嵌套循环中拿出来。另一个取舍是使用纯函数 + 克隆而不是在页面里直接改设备，代价是一次运行要复制 4 个设备对象，'
@@ -257,7 +259,7 @@ def report_a():
     ]
     doc, prompts = report(member, texts)
 
-    base.add_figure_before(base.find_caption(doc, '图2.1'), os.path.join(base.ASSETS, 'architecture_simple.png'), 13.0)
+    base.add_figure_before(base.find_caption(doc, '图2.1'), os.path.join(base.ASSETS, 'architecture_chen.png'), 13.0)
     base.add_figure_before(base.find_caption(doc, '图3.1'), os.path.join(base.ASSETS, 'flow_simple.png'), 13.0)
     base.add_figure_before(base.find_caption(doc, '图6.1'), os.path.join(base.ASSETS, 'app_conflict_focus.png'), 8.6)
     base.add_figure_before(base.find_caption(doc, '图6.2'), os.path.join(base.ASSETS, 'app_recovery_focus.png'), 6.0)
@@ -332,7 +334,8 @@ def report_b():
         'ForEach 和 @Builder 再重建卡片。表现层只负责显示和收集输入，不复制条件判断；业务层的 RuleEngine 负责计算，'
         'StateCodec/PreferencesStore 负责把页面快照写到本地。一次“运行”会跨过三条边界：运行按钮调用 runRules，返回的 devices 替换当前数组，'
         'RunLog 插入 logs[0]，随后 persist 把整个 PersistedState 写回。这个分层让我能在页面上只排查“状态有没有换对、key 有没有变”，'
-        '而不必在页面里重新实现规则。',
+        '而不必在页面里重新实现规则。'
+        '图中蓝色是本人负责的页面、状态与验收，绿色是陈浩浩负责的引擎、持久化与接口。',
 
         '模块表里，总览/规则/场景/日志是四个独立渲染区，但它们共享同一份页面状态；@State 是唯一的页面事实来源，场景卡和日志卡不各自维护副本。'
         '开发中的一次关键衔接是“载入场景”：场景页读取 Scenario.env/devices 后调用 applyScenario，先 cloneDevices，再替换 env/devices/activeScenarioId，'
@@ -357,7 +360,7 @@ def report_b():
         '这段代码的重点不是样式，而是两个 key 函数和三块卡片的边界。deviceCardKey 把 id、power、brightness、targetTemp、openPercent、level 拼起来，'
         '只要设备状态变化，key 就变化；ruleCardKey 把 enabled、priority、matchMode 和 summary 拼起来，规则启停或改条件后卡片能重建。'
         'DeviceCard 只接收一个 DeviceState，内部用 statusText 与比例条表达状态，不直接读页面其他字段；这样卡片可以单独推理，'
-        '也方便在 Previewer 中用截图核对。',
+        '也方便在 Previewer 中用截图核对。对应 Git 记录：`53b35c3 feat(ui): build dashboard, rules, scenarios, logs and rule editor` 与 `7a613d1 test(ui): cover scenario snapshot isolation and device status text`。',
 
         '技术选型集中在 ArkUI V1 能提供什么。页面只有一层 @State，没有引入 ObservedV2；好处是结构简单、Previewer 里行为直观，'
         '代价是浅层观察：直接改数组元素或对象属性不会可靠触发刷新，必须克隆后替换。@Builder 的参数是值传递，ForEach 的 key 不变时即使模型变化'
@@ -394,7 +397,7 @@ def report_b():
     ]
     doc, prompts = report(member, texts)
 
-    base.add_figure_before(base.find_caption(doc, '图2.1'), os.path.join(base.ASSETS, 'architecture_ui.png'), 13.0)
+    base.add_figure_before(base.find_caption(doc, '图2.1'), os.path.join(base.ASSETS, 'architecture_xiao.png'), 13.0)
     base.add_figure_before(base.find_caption(doc, '图3.1'), os.path.join(base.ASSETS, 'flow_ui.png'), 13.0)
     base.add_figure_before(base.find_caption(doc, '图6.1'), os.path.join(base.ASSETS, 'app_triptych.png'), 14.0)
     base.add_figure_before(base.find_caption(doc, '图6.2'), os.path.join(base.ASSETS, 'app_recovery_pair.png'), 11.5)
